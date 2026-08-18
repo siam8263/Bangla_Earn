@@ -1,0 +1,3763 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+    Account Information | BanglaEarn
+</title>
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+:root{
+
+    --green:#006a4e;
+    --green2:#008b68;
+
+    --red:#e31837;
+
+    --bg:#f7faf8;
+
+    --panel:#ffffff;
+
+    --border:#dce9e4;
+
+    --text:#14221d;
+
+    --muted:#73817c;
+
+    --soft:#f0f7f4;
+
+}
+
+
+body{
+
+    min-height:100vh;
+
+    background:
+        radial-gradient(
+            circle at 85% 8%,
+            rgba(227,24,55,.07),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 15% 12%,
+            rgba(0,106,78,.10),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #f4faf7,
+            #fff 55%,
+            #fff7f8
+        );
+
+    color:var(--text);
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+}
+
+
+/* =====================================================
+   TOP BAR
+===================================================== */
+
+.topbar{
+
+    height:68px;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:50;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    padding:0 24px;
+
+    background:
+        rgba(255,255,255,.90);
+
+    border-bottom:
+        1px solid var(--border);
+
+    backdrop-filter:
+        blur(18px);
+
+    box-shadow:
+        0 5px 25px
+        rgba(0,70,50,.05);
+
+}
+
+
+.logo{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    background:var(--green);
+
+    color:white;
+
+    display:grid;
+
+    place-items:center;
+
+    font-size:22px;
+
+    font-weight:900;
+
+}
+
+
+.brand{
+
+    font-size:18px;
+
+    font-weight:900;
+
+    color:var(--green);
+
+}
+
+
+.brand span{
+
+    color:var(--red);
+
+}
+
+
+/* HOME */
+
+.home-btn{
+
+    margin-left:auto;
+
+    padding:9px 16px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:9px;
+
+    background:white;
+
+    color:var(--green);
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+
+.home-btn:hover{
+
+    background:var(--green);
+
+    color:white;
+
+}
+
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.page{
+
+    width:100%;
+
+    max-width:1080px;
+
+    margin:auto;
+
+    padding:30px 18px 60px;
+
+}
+
+
+.heading{
+
+    margin-bottom:22px;
+
+}
+
+
+.heading h1{
+
+    font-size:30px;
+
+    font-weight:850;
+
+}
+
+
+.heading h1 span{
+
+    color:var(--green);
+
+}
+
+
+.heading p{
+
+    color:var(--muted);
+
+    font-size:13px;
+
+    margin-top:6px;
+
+}
+
+
+/* =====================================================
+   ACCOUNT HERO
+===================================================== */
+
+.account-hero{
+
+    position:relative;
+
+    overflow:hidden;
+
+    min-height:180px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(0,106,78,.98),
+            rgba(0,139,104,.94) 58%,
+            rgba(227,24,55,.90)
+        );
+
+    color:white;
+
+    padding:27px;
+
+    box-shadow:
+        0 14px 35px
+        rgba(0,106,78,.14);
+
+}
+
+
+.hero-content{
+
+    position:relative;
+
+    z-index:2;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+
+.avatar{
+
+    width:100px;
+
+    height:100px;
+
+    flex-shrink:0;
+
+    border-radius:50%;
+
+    border:
+        4px solid
+        rgba(255,255,255,.95);
+
+    background:#fff;
+
+    color:var(--green);
+
+    display:grid;
+
+    place-items:center;
+
+    font-size:38px;
+
+    font-weight:900;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,0,0,.16);
+
+}
+
+
+.avatar img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    display:block;
+
+}
+
+
+.hero-info{
+
+    flex:1;
+
+}
+
+
+.hero-info h2{
+
+    font-size:25px;
+
+    font-weight:850;
+
+}
+
+
+.username{
+
+    margin-top:3px;
+
+    font-size:12px;
+
+    opacity:.88;
+
+}
+
+
+.verified{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:5px;
+
+    margin-top:9px;
+
+    padding:5px 9px;
+
+    border-radius:20px;
+
+    background:
+        rgba(255,255,255,.15);
+
+    font-size:10px;
+
+}
+
+
+.edit-btn{
+
+    border:
+        1px solid
+        rgba(255,255,255,.75);
+
+    background:white;
+
+    color:var(--green);
+
+    padding:10px 17px;
+
+    border-radius:9px;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+}
+
+
+/* =====================================================
+   INFORMATION
+===================================================== */
+
+.info-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:16px;
+
+    margin-top:18px;
+
+}
+
+
+.info-card{
+
+    background:
+        rgba(255,255,255,.96);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:16px;
+
+    padding:19px;
+
+    box-shadow:
+        0 7px 24px
+        rgba(0,70,50,.05);
+
+}
+
+
+.card-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    padding-bottom:13px;
+
+    margin-bottom:3px;
+
+    border-bottom:
+        1px solid #edf3f0;
+
+    font-size:12px;
+
+    font-weight:900;
+
+    color:var(--green);
+
+    text-transform:uppercase;
+
+    letter-spacing:1.3px;
+
+}
+
+
+.card-title .icon{
+
+    width:28px;
+
+    height:28px;
+
+    border-radius:8px;
+
+    display:grid;
+
+    place-items:center;
+
+    background:#edf7f3;
+
+}
+
+
+.info-row{
+
+    min-height:58px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    border-bottom:
+        1px solid #edf2ef;
+
+}
+
+
+.info-row:last-child{
+
+    border-bottom:0;
+
+}
+
+
+.info-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:11px;
+
+    min-width:0;
+
+}
+
+
+.row-icon{
+
+    width:32px;
+
+    height:32px;
+
+    flex-shrink:0;
+
+    border-radius:9px;
+
+    background:#f1f8f5;
+
+    color:var(--green);
+
+    display:grid;
+
+    place-items:center;
+
+}
+
+
+.label{
+
+    color:#7c8984;
+
+    font-size:9px;
+
+    font-weight:700;
+
+}
+
+
+.value{
+
+    margin-top:2px;
+
+    color:var(--text);
+
+    font-size:12px;
+
+    font-weight:650;
+
+    word-break:break-word;
+
+}
+
+
+.status{
+
+    color:var(--green);
+
+    background:#eaf7f1;
+
+    padding:5px 9px;
+
+    border-radius:20px;
+
+    font-size:9px;
+
+    font-weight:800;
+
+}
+
+
+/* =====================================================
+   NID
+===================================================== */
+
+.nid-section{
+
+    margin-top:18px;
+
+    background:
+        rgba(255,255,255,.97);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:16px;
+
+    padding:19px;
+
+    box-shadow:
+        0 7px 24px
+        rgba(0,70,50,.05);
+
+}
+
+
+.nid-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    padding-bottom:14px;
+
+    border-bottom:
+        1px solid #edf3f0;
+
+}
+
+
+.nid-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+
+.nid-icon{
+
+    width:38px;
+
+    height:38px;
+
+    border-radius:10px;
+
+    display:grid;
+
+    place-items:center;
+
+    background:#edf7f3;
+
+    color:var(--green);
+
+}
+
+
+.nid-title h3{
+
+    color:var(--green);
+
+    font-size:14px;
+
+}
+
+
+.nid-title p{
+
+    color:var(--muted);
+
+    font-size:9px;
+
+    margin-top:3px;
+
+}
+
+
+.nid-status{
+
+    padding:7px 12px;
+
+    border-radius:20px;
+
+    font-size:9px;
+
+    font-weight:900;
+
+}
+
+
+.nid-status.pending{
+
+    background:#fff5e8;
+
+    color:#b76a00;
+
+}
+
+
+.nid-status.verified{
+
+    background:#e8f8f0;
+
+    color:var(--green);
+
+}
+
+
+.nid-status.rejected{
+
+    background:#fff0f2;
+
+    color:var(--red);
+
+}
+
+
+.nid-status.not-verified{
+
+    background:#f1f3f2;
+
+    color:#66736e;
+
+}
+
+
+.nid-body{
+
+    padding-top:16px;
+
+}
+
+
+.nid-notice{
+
+    padding:11px 13px;
+
+    border-radius:10px;
+
+    background:
+        linear-gradient(
+            100deg,
+            #effaf5,
+            #fff8f9
+        );
+
+    border:
+        1px solid #d8ebe4;
+
+    color:#60716b;
+
+    font-size:9px;
+
+    line-height:1.6;
+
+    margin-bottom:15px;
+
+}
+
+
+.nid-upload-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:14px;
+
+}
+
+
+.nid-upload{
+
+    border:
+        1px dashed #b9d8cc;
+
+    border-radius:13px;
+
+    padding:14px;
+
+    background:#fbfefd;
+
+}
+
+
+.nid-upload h4{
+
+    font-size:11px;
+
+    margin-bottom:4px;
+
+}
+
+
+.nid-upload p{
+
+    color:var(--muted);
+
+    font-size:8px;
+
+    margin-bottom:10px;
+
+}
+
+
+.file-label{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:7px;
+
+    width:100%;
+
+    height:38px;
+
+    border:
+        1px solid #cfe2da;
+
+    border-radius:8px;
+
+    background:white;
+
+    color:var(--green);
+
+    font-size:9px;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+}
+
+
+.file-label:hover{
+
+    background:var(--green);
+
+    color:white;
+
+}
+
+
+.file-input{
+
+    display:none;
+
+}
+
+
+.preview{
+
+    width:100%;
+
+    height:135px;
+
+    object-fit:cover;
+
+    border-radius:9px;
+
+    border:
+        1px solid #dce9e4;
+
+    margin-bottom:9px;
+
+    display:none;
+
+}
+
+
+.preview.show{
+
+    display:block;
+
+}
+
+
+.file-name{
+
+    margin-top:7px;
+
+    color:#65746e;
+
+    font-size:8px;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+    white-space:nowrap;
+
+}
+
+
+.nid-footer{
+
+    margin-top:15px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:12px;
+
+}
+
+
+.nid-help{
+
+    color:#7c8984;
+
+    font-size:8px;
+
+    line-height:1.5;
+
+}
+
+
+.verify-btn{
+
+    min-width:155px;
+
+    height:39px;
+
+    border:0;
+
+    border-radius:8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--green2)
+        );
+
+    color:white;
+
+    font-size:9px;
+
+    font-weight:900;
+
+    cursor:pointer;
+
+}
+
+
+.verify-btn:disabled{
+
+    opacity:.55;
+
+    cursor:not-allowed;
+
+}
+
+
+.nid-message{
+
+    margin-top:10px;
+
+    text-align:right;
+
+    font-size:9px;
+
+    min-height:13px;
+
+}
+
+
+.nid-message.success{
+
+    color:var(--green);
+
+}
+
+
+.nid-message.error{
+
+    color:var(--red);
+
+}
+
+
+/* =====================================================
+   SECURITY
+===================================================== */
+
+.security{
+
+    margin-top:18px;
+
+    padding:16px 18px;
+
+    border:
+        1px solid #cfe6dc;
+
+    border-radius:14px;
+
+    background:
+        linear-gradient(
+            100deg,
+            #effaf5,
+            #fff8f9
+        );
+
+    display:flex;
+
+    align-items:center;
+
+    gap:13px;
+
+}
+
+
+.security-icon{
+
+    width:39px;
+
+    height:39px;
+
+    border-radius:11px;
+
+    display:grid;
+
+    place-items:center;
+
+    background:var(--green);
+
+    color:white;
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+.bottom-actions{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    margin-top:18px;
+
+}
+
+
+.logout{
+
+    border:
+        1px solid #f1cbd2;
+
+    background:#fff7f8;
+
+    color:var(--red);
+
+    padding:10px 16px;
+
+    border-radius:9px;
+
+    cursor:pointer;
+
+    font-weight:700;
+
+}
+
+
+/* =====================================================
+   EDIT MODAL
+===================================================== */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:1000;
+
+    background:
+        rgba(10,25,20,.40);
+
+    backdrop-filter:
+        blur(10px);
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:18px;
+
+}
+
+
+.modal.show{
+
+    display:flex;
+
+    animation:fadeIn .25s ease;
+
+}
+
+
+.modal-card{
+
+    width:100%;
+
+    max-width:450px;
+
+    background:
+        rgba(255,255,255,.92);
+
+    backdrop-filter:
+        blur(25px);
+
+    border:
+        1px solid
+        rgba(255,255,255,.7);
+
+    border-radius:20px;
+
+    padding:22px;
+
+    box-shadow:
+        0 25px 80px
+        rgba(0,50,35,.25);
+
+    animation:modalIn .28s ease;
+
+}
+
+
+.modal-head{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+}
+
+
+.modal-head h3{
+
+    color:var(--green);
+
+    font-size:18px;
+
+}
+
+
+.close{
+
+    width:31px;
+
+    height:31px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:8px;
+
+    background:white;
+
+    cursor:pointer;
+
+}
+
+
+.input{
+
+    margin-bottom:12px;
+
+}
+
+
+.input label{
+
+    display:block;
+
+    font-size:9px;
+
+    color:#73817c;
+
+    margin-bottom:5px;
+
+    font-weight:700;
+
+}
+
+
+.input input,
+.input select{
+
+    width:100%;
+
+    height:39px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:8px;
+
+    outline:none;
+
+    padding:0 11px;
+
+    color:var(--text);
+
+    background:#fbfdfc;
+
+}
+
+
+.input input:focus,
+.input select:focus{
+
+    border-color:var(--green);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(0,106,78,.07);
+
+}
+
+
+.save{
+
+    width:100%;
+
+    height:40px;
+
+    border:0;
+
+    border-radius:8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--green2)
+        );
+
+    color:white;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+}
+
+
+/* =====================================================
+   SUCCESS POPUP
+===================================================== */
+
+.save-popup{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:3000;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+        rgba(0,30,22,.25);
+
+    backdrop-filter:
+        blur(12px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    pointer-events:none;
+
+    transition:.25s;
+
+}
+
+
+.save-popup.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+
+.success-card{
+
+    width:min(350px,90vw);
+
+    padding:27px;
+
+    text-align:center;
+
+    border-radius:22px;
+
+    background:
+        rgba(255,255,255,.26);
+
+    backdrop-filter:
+        blur(25px);
+
+    -webkit-backdrop-filter:
+        blur(25px);
+
+    border:
+        1px solid
+        rgba(255,255,255,.45);
+
+    box-shadow:
+        0 25px 80px
+        rgba(0,0,0,.20);
+
+    color:white;
+
+    animation:
+        successIn .35s ease;
+
+}
+
+
+.success-icon{
+
+    width:62px;
+
+    height:62px;
+
+    border-radius:50%;
+
+    background:var(--green);
+
+    display:grid;
+
+    place-items:center;
+
+    margin:auto;
+
+    font-size:28px;
+
+    box-shadow:
+        0 0 0 7px
+        rgba(255,255,255,.15);
+
+}
+
+
+.success-card h3{
+
+    margin-top:15px;
+
+    font-size:19px;
+
+}
+
+
+.success-card p{
+
+    margin-top:6px;
+
+    font-size:11px;
+
+    opacity:.9;
+
+}
+
+
+/* =====================================================
+   PAGE LOADER
+===================================================== */
+
+.page-loader{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:99999;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-direction:column;
+
+    background:
+        rgba(255,255,255,.20);
+
+    backdrop-filter:
+        blur(18px);
+
+    -webkit-backdrop-filter:
+        blur(18px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    pointer-events:none;
+
+    transition:.3s;
+
+}
+
+
+.page-loader.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+    pointer-events:auto;
+
+}
+
+
+.loader-ring{
+
+    width:78px;
+
+    height:78px;
+
+    border-radius:50%;
+
+    background:
+        conic-gradient(
+            var(--green),
+            #21b88a,
+            #dcefe8,
+            var(--green)
+        );
+
+    display:grid;
+
+    place-items:center;
+
+    animation:
+        rotate 1s linear infinite;
+
+}
+
+
+.loader-ring::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:50%;
+
+    background:white;
+
+}
+
+
+.loader-logo{
+
+    position:relative;
+
+    z-index:2;
+
+    width:34px;
+
+    height:34px;
+
+    border-radius:50%;
+
+    display:grid;
+
+    place-items:center;
+
+    background:var(--green);
+
+    color:white;
+
+    font-weight:900;
+
+}
+
+
+.loader-title{
+
+    margin-top:18px;
+
+    color:var(--green);
+
+    font-size:14px;
+
+    font-weight:900;
+
+}
+
+
+.loader-subtitle{
+
+    margin-top:5px;
+
+    color:#74847e;
+
+    font-size:10px;
+
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes rotate{
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+
+@keyframes modalIn{
+
+    from{
+        opacity:0;
+        transform:
+            translateY(15px)
+            scale(.97);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+
+@keyframes successIn{
+
+    from{
+        opacity:0;
+        transform:
+            translateY(15px)
+            scale(.94);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:700px){
+
+    .topbar{
+
+        padding:
+            0 13px;
+
+    }
+
+
+    .page{
+
+        padding:
+            20px
+            12px
+            40px;
+
+    }
+
+
+    .hero-content{
+
+        align-items:flex-start;
+
+        flex-wrap:wrap;
+
+    }
+
+
+    .avatar{
+
+        width:82px;
+
+        height:82px;
+
+        font-size:31px;
+
+    }
+
+
+    .hero-info h2{
+
+        font-size:20px;
+
+    }
+
+
+    .edit-btn{
+
+        width:100%;
+
+    }
+
+
+    .info-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .nid-upload-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .nid-header{
+
+        align-items:flex-start;
+
+        flex-direction:column;
+
+    }
+
+
+    .nid-footer{
+
+        align-items:stretch;
+
+        flex-direction:column;
+
+    }
+
+
+    .verify-btn{
+
+        width:100%;
+
+    }
+
+
+    .nid-message{
+
+        text-align:center;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     PAGE LOADER
+===================================================== -->
+
+<div
+    class="page-loader"
+    id="pageLoader">
+
+    <div class="loader-ring">
+
+        <div class="loader-logo">
+            B
+        </div>
+
+    </div>
+
+    <div class="loader-title">
+        Loading...
+    </div>
+
+    <div class="loader-subtitle">
+        BanglaEarn account প্রস্তুত করা হচ্ছে
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     TOPBAR
+===================================================== -->
+
+<header class="topbar">
+
+    <div class="logo">
+        B
+    </div>
+
+    <div class="brand">
+        Bangla<span>Earn</span>
+    </div>
+
+    <button
+        class="home-btn"
+        onclick="goHome()">
+
+        ← Home
+
+    </button>
+
+</header>
+
+
+<main class="page">
+
+
+    <div class="heading">
+
+        <h1>
+            Account <span>Information</span>
+        </h1>
+
+        <p>
+            আপনার BanglaEarn account-এর তথ্য ও settings পরিচালনা করুন
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section class="account-hero">
+
+        <div class="hero-content">
+
+
+            <div
+                class="avatar"
+                id="avatar">
+
+                SA
+
+            </div>
+
+
+            <div class="hero-info">
+
+                <h2 id="heroName">
+                    Md Sheam Ahmad
+                </h2>
+
+                <div
+                    class="username"
+                    id="heroUsername">
+
+                    @mdsheamahmad
+
+                </div>
+
+                <div class="verified">
+
+                    ✓ Verified Account
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="edit-btn"
+                onclick="openEdit()">
+
+                ✎ Edit Profile
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         INFORMATION
+    ====================================================== -->
+
+    <section class="info-grid">
+
+
+        <div class="info-card">
+
+            <div class="card-title">
+
+                <div class="icon">
+                    👤
+                </div>
+
+                Personal Information
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-left">
+
+                    <div class="row-icon">
+                        👤
+                    </div>
+
+                    <div>
+
+                        <div class="label">
+                            FULL NAME
+                        </div>
+
+                        <div
+                            class="value"
+                            id="nameValue">
+
+                            Md Sheam Ahmad
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-left">
+
+                    <div class="row-icon">
+                        @
+                    </div>
+
+                    <div>
+
+                        <div class="label">
+                            USERNAME
+                        </div>
+
+                        <div
+                            class="value"
+                            id="usernameValue">
+
+                            mdsheamahmad
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-left">
+
+                    <div class="row-icon">
+                        ✉
+                    </div>
+
+                    <div>
+
+                        <div class="label">
+                            EMAIL ADDRESS
+                        </div>
+
+                        <div
+                            class="value"
+                            id="emailValue">
+
+                            Not connected
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-left">
+
+                    <div class="row-icon">
+                        ☎
+                    </div>
+
+                    <div>
+
+                        <div class="label">
+                            PHONE NUMBER
+                        </div>
+
+                        <div
+                            class="value"
+                            id="phoneValue">
+
+                            Not added
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACCOUNT DETAILS -->
+
+        <div class="info-card">
+
+            <div class="card-title">
+
+                <div class="icon">
+                    ⚙
+                </div>
+
+                Account Details
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-left">
+
+                    <div class="row-icon">
+                        🌍
+                    </div>
+
+                    <div>
+
+                        <div class="label">
+                            COUNTRY
+                        </div>
+
+                        <div
+                            class="value"
+                            id="countryValue">
+
+                            Bangladesh
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-left">
+
+                    <div class="row-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <div class="label">
+                            ACCOUNT STATUS
+                        </div>
+
+                        <div class="value">
+                            Active
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <span class="status">
+                    ACTIVE
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-left">
+
+                    <div class="row-icon">
+                        🎁
+                    </div>
+
+                    <div>
+
+                        <div class="label">
+                            MEMBER SINCE
+                        </div>
+
+                        <div
+                            class="value"
+                            id="memberSince">
+
+                            Loading...
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-left">
+
+                    <div class="row-icon">
+                        💰
+                    </div>
+
+                    <div>
+
+                        <div class="label">
+                            REWARD ACCOUNT
+                        </div>
+
+                        <div class="value">
+                            Enabled
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <span class="status">
+                    READY
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         NID
+    ====================================================== -->
+
+    <section class="nid-section">
+
+        <div class="nid-header">
+
+            <div class="nid-title">
+
+                <div class="nid-icon">
+                    🪪
+                </div>
+
+                <div>
+
+                    <h3>
+                        NID Verification
+                    </h3>
+
+                    <p>
+                        জাতীয় পরিচয়পত্র দিয়ে account verify করুন
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="nid-status not-verified"
+                id="nidStatus">
+
+                NOT VERIFIED
+
+            </div>
+
+        </div>
+
+
+        <div class="nid-body">
+
+
+            <div class="nid-notice">
+
+                🔐 NID verification-এর জন্য upload করা documents
+                secure server storage-এ রাখা হবে।
+
+            </div>
+
+
+            <div class="nid-upload-grid">
+
+
+                <!-- FRONT -->
+
+                <div class="nid-upload">
+
+                    <h4>
+                        NID Front
+                    </h4>
+
+                    <p>
+                        জাতীয় পরিচয়পত্রের সামনের অংশ
+                    </p>
+
+
+                    <img
+                        id="frontPreview"
+                        class="preview"
+                        alt="NID Front Preview"
+                    >
+
+
+                    <label
+                        for="nidFront"
+                        class="file-label">
+
+                        📷 Choose NID Front
+
+                    </label>
+
+
+                    <input
+                        type="file"
+                        id="nidFront"
+                        class="file-input"
+                        accept="image/jpeg,image/png,image/webp"
+                    >
+
+
+                    <div
+                        class="file-name"
+                        id="frontFileName">
+
+                        No file selected
+
+                    </div>
+
+                </div>
+
+
+                <!-- BACK -->
+
+                <div class="nid-upload">
+
+                    <h4>
+                        NID Back
+                    </h4>
+
+                    <p>
+                        জাতীয় পরিচয়পত্রের পিছনের অংশ
+                    </p>
+
+
+                    <img
+                        id="backPreview"
+                        class="preview"
+                        alt="NID Back Preview"
+                    >
+
+
+                    <label
+                        for="nidBack"
+                        class="file-label">
+
+                        📷 Choose NID Back
+
+                    </label>
+
+
+                    <input
+                        type="file"
+                        id="nidBack"
+                        class="file-input"
+                        accept="image/jpeg,image/png,image/webp"
+                    >
+
+
+                    <div
+                        class="file-name"
+                        id="backFileName">
+
+                        No file selected
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="nid-footer">
+
+                <div class="nid-help">
+
+                    JPG, PNG অথবা WEBP<br>
+                    Maximum 5MB per image
+
+                </div>
+
+
+                <button
+                    class="verify-btn"
+                    id="verifyBtn"
+                    onclick="submitNID()">
+
+                    Submit for Verification
+
+                </button>
+
+            </div>
+
+
+            <div
+                class="nid-message"
+                id="nidMessage">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SECURITY
+    ====================================================== -->
+
+    <section class="security">
+
+        <div class="security-icon">
+            🔐
+        </div>
+
+        <div>
+
+            <strong>
+                আপনার account নিরাপদ রাখুন
+            </strong>
+
+            <p>
+                Password বা OTP কখনো কারও সাথে share করবেন না।
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <div class="bottom-actions">
+
+        <button
+            class="logout"
+            onclick="logout()">
+
+            ↪ Logout
+
+        </button>
+
+    </div>
+
+</main>
+
+
+<!-- =====================================================
+     EDIT MODAL
+===================================================== -->
+
+<div
+    class="modal"
+    id="editModal">
+
+    <div class="modal-card">
+
+
+        <div class="modal-head">
+
+            <h3>
+                Edit Profile
+            </h3>
+
+            <button
+                class="close"
+                onclick="closeEdit()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div class="input">
+
+            <label>
+                FULL NAME
+            </label>
+
+            <input
+                type="text"
+                id="editName"
+            >
+
+        </div>
+
+
+        <div class="input">
+
+            <label>
+                USERNAME
+            </label>
+
+            <input
+                type="text"
+                id="editUsername"
+            >
+
+        </div>
+
+
+        <div class="input">
+
+            <label>
+                EMAIL
+            </label>
+
+            <input
+                type="email"
+                id="editEmail"
+                placeholder="your@email.com"
+            >
+
+        </div>
+
+
+        <div class="input">
+
+            <label>
+                PHONE NUMBER
+            </label>
+
+            <input
+                type="tel"
+                id="editPhone"
+                placeholder="01XXXXXXXXX"
+            >
+
+        </div>
+
+
+        <div class="input">
+
+            <label>
+                COUNTRY
+            </label>
+
+            <select id="editCountry">
+
+                <option value="">
+                    Select country
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <button
+            class="save"
+            id="saveButton"
+            onclick="saveProfile()">
+
+            Save Changes
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     SUCCESS POPUP
+===================================================== -->
+
+<div
+    class="save-popup"
+    id="savePopup">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h3>
+            Profile Updated
+        </h3>
+
+        <p>
+            আপনার account information successfully database-এ save হয়েছে।
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* =====================================================
+   COUNTRY LIST
+===================================================== */
+
+const countries = [
+
+"Afghanistan",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Antigua and Barbuda",
+"Argentina",
+"Armenia",
+"Australia",
+"Austria",
+"Azerbaijan",
+
+"Bahamas",
+"Bahrain",
+"Bangladesh",
+"Barbados",
+"Belarus",
+"Belgium",
+"Belize",
+"Benin",
+"Bhutan",
+"Bolivia",
+"Bosnia and Herzegovina",
+"Botswana",
+"Brazil",
+"Brunei",
+"Bulgaria",
+"Burkina Faso",
+"Burundi",
+
+"Cabo Verde",
+"Cambodia",
+"Cameroon",
+"Canada",
+"Central African Republic",
+"Chad",
+"Chile",
+"China",
+"Colombia",
+"Comoros",
+"Congo",
+"Costa Rica",
+"Croatia",
+"Cuba",
+"Cyprus",
+"Czech Republic",
+
+"Denmark",
+"Djibouti",
+"Dominica",
+"Dominican Republic",
+
+"Ecuador",
+"Egypt",
+"El Salvador",
+"Estonia",
+"Eswatini",
+"Ethiopia",
+
+"Fiji",
+"Finland",
+"France",
+
+"Gabon",
+"Gambia",
+"Georgia",
+"Germany",
+"Ghana",
+"Greece",
+"Grenada",
+"Guatemala",
+"Guinea",
+"Guyana",
+
+"Haiti",
+"Honduras",
+"Hungary",
+
+"Iceland",
+"India",
+"Indonesia",
+"Iran",
+"Iraq",
+"Ireland",
+"Italy",
+"Ivory Coast",
+
+"Jamaica",
+"Japan",
+"Jordan",
+
+"Kazakhstan",
+"Kenya",
+"Kiribati",
+"Kuwait",
+"Kyrgyzstan",
+
+"Laos",
+"Latvia",
+"Lebanon",
+"Lesotho",
+"Liberia",
+"Libya",
+"Liechtenstein",
+"Lithuania",
+"Luxembourg",
+
+"Madagascar",
+"Malawi",
+"Malaysia",
+"Maldives",
+"Mali",
+"Malta",
+"Marshall Islands",
+"Mauritania",
+"Mauritius",
+"Mexico",
+"Micronesia",
+"Moldova",
+"Monaco",
+"Mongolia",
+"Montenegro",
+"Morocco",
+"Mozambique",
+"Myanmar",
+
+"Namibia",
+"Nauru",
+"Nepal",
+"Netherlands",
+"New Zealand",
+"Nicaragua",
+"Niger",
+"Nigeria",
+"North Korea",
+"North Macedonia",
+"Norway",
+
+"Oman",
+
+"Pakistan",
+"Palau",
+"Palestine",
+"Panama",
+"Papua New Guinea",
+"Paraguay",
+"Peru",
+"Philippines",
+"Poland",
+"Portugal",
+
+"Qatar",
+
+"Romania",
+"Russia",
+"Rwanda",
+
+"Saint Kitts and Nevis",
+"Saint Lucia",
+"Saint Vincent and the Grenadines",
+"Samoa",
+"San Marino",
+"Saudi Arabia",
+"Senegal",
+"Serbia",
+"Seychelles",
+"Sierra Leone",
+"Singapore",
+"Slovakia",
+"Slovenia",
+"Solomon Islands",
+"Somalia",
+"South Africa",
+"South Korea",
+"South Sudan",
+"Spain",
+"Sri Lanka",
+"Sudan",
+"Suriname",
+"Sweden",
+"Switzerland",
+"Syria",
+
+"Taiwan",
+"Tajikistan",
+"Tanzania",
+"Thailand",
+"Timor-Leste",
+"Togo",
+"Tonga",
+"Trinidad and Tobago",
+"Tunisia",
+"Turkey",
+"Turkmenistan",
+"Tuvalu",
+
+"Uganda",
+"Ukraine",
+"United Arab Emirates",
+"United Kingdom",
+"United States",
+"Uruguay",
+"Uzbekistan",
+
+"Vanuatu",
+"Vatican City",
+"Venezuela",
+"Vietnam",
+
+"Yemen",
+
+"Zambia",
+"Zimbabwe"
+
+];
+
+
+const countrySelect =
+    document.getElementById(
+        "editCountry"
+    );
+
+
+countries.forEach(country => {
+
+    const option =
+        document.createElement("option");
+
+    option.value = country;
+
+    option.textContent = country;
+
+    countrySelect.appendChild(
+        option
+    );
+
+});
+
+
+/* =====================================================
+   LOADER
+===================================================== */
+
+function showLoader(text){
+
+    const loader =
+        document.getElementById(
+            "pageLoader"
+        );
+
+
+    loader
+        .querySelector(".loader-title")
+        .textContent =
+        text || "Loading...";
+
+
+    loader.classList.add(
+        "show"
+    );
+
+}
+
+
+function hideLoader(){
+
+    document
+        .getElementById("pageLoader")
+        .classList.remove("show");
+
+}
+
+
+/* =====================================================
+   HOME
+===================================================== */
+
+function goHome(){
+
+    showLoader(
+        "Going Home..."
+    );
+
+
+    setTimeout(
+        function(){
+
+            window.location.href =
+                "Bangla_Earn.html";
+
+        },
+        650
+    );
+
+}
+
+
+/* =====================================================
+   LOAD PROFILE
+===================================================== */
+
+async function loadProfile(){
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/profile"
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok ||
+            !data.success
+        ){
+
+            throw new Error(
+                data.message ||
+                "Profile load failed."
+            );
+
+        }
+
+
+        const user =
+            data.user;
+
+
+        updateProfileUI(
+            user
+        );
+
+
+        if(user.nidStatus){
+
+            setNIDStatus(
+                user.nidStatus
+            );
+
+        }
+
+
+    }catch(error){
+
+        console.error(
+            error
+        );
+
+    }finally{
+
+        hideLoader();
+
+    }
+
+}
+
+
+/* =====================================================
+   UPDATE UI
+===================================================== */
+
+function updateProfileUI(user){
+
+    document
+        .getElementById("heroName")
+        .textContent =
+        user.name || "User";
+
+
+    document
+        .getElementById("heroUsername")
+        .textContent =
+        "@" +
+        (
+            user.username ||
+            "user"
+        );
+
+
+    document
+        .getElementById("nameValue")
+        .textContent =
+        user.name || "Not added";
+
+
+    document
+        .getElementById("usernameValue")
+        .textContent =
+        user.username || "Not added";
+
+
+    document
+        .getElementById("emailValue")
+        .textContent =
+        user.email || "Not connected";
+
+
+    document
+        .getElementById("phoneValue")
+        .textContent =
+        user.phone || "Not added";
+
+
+    document
+        .getElementById("countryValue")
+        .textContent =
+        user.country || "Bangladesh";
+
+
+    if(user.createdAt){
+
+        const date =
+            new Date(
+                user.createdAt
+            );
+
+
+        if(!isNaN(date)){
+
+            document
+                .getElementById(
+                    "memberSince"
+                )
+                .textContent =
+                date.toLocaleDateString(
+                    "en-GB",
+                    {
+                        day:"2-digit",
+                        month:"long",
+                        year:"numeric"
+                    }
+                );
+
+        }
+
+    }
+
+
+    /*
+     * PROFILE PHOTO
+     */
+
+    const avatar =
+        document.getElementById(
+            "avatar"
+        );
+
+
+    if(user.profilePhoto){
+
+        avatar.innerHTML = "";
+
+
+        const img =
+            document.createElement(
+                "img"
+            );
+
+
+        img.src =
+            user.profilePhoto +
+            "?t=" +
+            Date.now();
+
+
+        img.alt =
+            "Profile Photo";
+
+
+        avatar.appendChild(
+            img
+        );
+
+    }else{
+
+        const initials =
+            getInitials(
+                user.name
+            );
+
+
+        avatar.textContent =
+            initials;
+
+    }
+
+}
+
+
+/* =====================================================
+   INITIALS
+===================================================== */
+
+function getInitials(name){
+
+    return String(
+        name || "B"
+    )
+    .split(" ")
+    .filter(Boolean)
+    .slice(0,2)
+    .map(
+        x => x[0]
+    )
+    .join("")
+    .toUpperCase();
+
+}
+
+
+/* =====================================================
+   EDIT
+===================================================== */
+
+let currentUser = null;
+
+
+async function openEdit(){
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/profile"
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(!data.success){
+
+            throw new Error(
+                "Could not load profile."
+            );
+
+        }
+
+
+        currentUser =
+            data.user;
+
+
+        document
+            .getElementById("editName")
+            .value =
+            currentUser.name || "";
+
+
+        document
+            .getElementById("editUsername")
+            .value =
+            currentUser.username || "";
+
+
+        document
+            .getElementById("editEmail")
+            .value =
+            currentUser.email || "";
+
+
+        document
+            .getElementById("editPhone")
+            .value =
+            currentUser.phone || "";
+
+
+        document
+            .getElementById("editCountry")
+            .value =
+            currentUser.country ||
+            "Bangladesh";
+
+
+        document
+            .getElementById("editModal")
+            .classList.add("show");
+
+
+    }catch(error){
+
+        alert(
+            "Profile information load করা যায়নি।"
+        );
+
+    }
+
+}
+
+
+function closeEdit(){
+
+    document
+        .getElementById("editModal")
+        .classList.remove("show");
+
+}
+
+
+/* =====================================================
+   SAVE PROFILE
+===================================================== */
+
+async function saveProfile(){
+
+    const button =
+        document.getElementById(
+            "saveButton"
+        );
+
+
+    const name =
+        document
+        .getElementById("editName")
+        .value
+        .trim();
+
+
+    const username =
+        document
+        .getElementById("editUsername")
+        .value
+        .trim();
+
+
+    const email =
+        document
+        .getElementById("editEmail")
+        .value
+        .trim();
+
+
+    const phone =
+        document
+        .getElementById("editPhone")
+        .value
+        .trim();
+
+
+    const country =
+        document
+        .getElementById("editCountry")
+        .value;
+
+
+    if(!name){
+
+        alert(
+            "নাম দিন।"
+        );
+
+        return;
+
+    }
+
+
+    if(!username){
+
+        alert(
+            "Username দিন।"
+        );
+
+        return;
+
+    }
+
+
+    if(!country){
+
+        alert(
+            "Country select করুন।"
+        );
+
+        return;
+
+    }
+
+
+    button.disabled = true;
+
+    button.textContent =
+        "Saving...";
+
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/profile",
+                {
+
+                    method:"PUT",
+
+                    headers:{
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            name,
+                            username,
+                            email,
+                            phone,
+                            country
+
+                        })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok ||
+            !data.success
+        ){
+
+            throw new Error(
+                data.message ||
+                "Save failed."
+            );
+
+        }
+
+
+        updateProfileUI(
+            data.user
+        );
+
+
+        closeEdit();
+
+
+        showSavePopup();
+
+
+    }catch(error){
+
+        alert(
+            error.message ||
+            "Profile save করা যায়নি।"
+        );
+
+    }finally{
+
+        button.disabled = false;
+
+        button.textContent =
+            "Save Changes";
+
+    }
+
+}
+
+
+/* =====================================================
+   SUCCESS POPUP
+===================================================== */
+
+function showSavePopup(){
+
+    const popup =
+        document.getElementById(
+            "savePopup"
+        );
+
+
+    popup.classList.add(
+        "show"
+    );
+
+
+    setTimeout(
+        function(){
+
+            popup.classList.remove(
+                "show"
+            );
+
+        },
+        1800
+    );
+
+}
+
+
+/* =====================================================
+   FILE PREVIEW
+===================================================== */
+
+function setupPreview(
+    inputId,
+    previewId,
+    fileNameId
+){
+
+    const input =
+        document.getElementById(
+            inputId
+        );
+
+
+    const preview =
+        document.getElementById(
+            previewId
+        );
+
+
+    const fileName =
+        document.getElementById(
+            fileNameId
+        );
+
+
+    input.addEventListener(
+        "change",
+        function(){
+
+            const file =
+                this.files[0];
+
+
+            if(!file){
+
+                preview.classList.remove(
+                    "show"
+                );
+
+                fileName.textContent =
+                    "No file selected";
+
+                return;
+
+            }
+
+
+            if(
+                file.size >
+                5 * 1024 * 1024
+            ){
+
+                alert(
+                    "File size 5MB-এর বেশি হতে পারবে না।"
+                );
+
+                this.value = "";
+
+                return;
+
+            }
+
+
+            const allowed = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+
+            if(
+                !allowed.includes(
+                    file.type
+                )
+            ){
+
+                alert(
+                    "শুধুমাত্র JPG, PNG অথবা WEBP upload করুন।"
+                );
+
+                this.value = "";
+
+                return;
+
+            }
+
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload =
+                function(e){
+
+                    preview.src =
+                        e.target.result;
+
+                    preview.classList.add(
+                        "show"
+                    );
+
+                };
+
+
+            reader.readAsDataURL(
+                file
+            );
+
+
+            fileName.textContent =
+                file.name;
+
+        }
+    );
+
+}
+
+
+setupPreview(
+    "nidFront",
+    "frontPreview",
+    "frontFileName"
+);
+
+
+setupPreview(
+    "nidBack",
+    "backPreview",
+    "backFileName"
+);
+
+
+/* =====================================================
+   NID SUBMIT
+===================================================== */
+
+async function submitNID(){
+
+    const front =
+        document
+        .getElementById(
+            "nidFront"
+        )
+        .files[0];
+
+
+    const back =
+        document
+        .getElementById(
+            "nidBack"
+        )
+        .files[0];
+
+
+    const button =
+        document.getElementById(
+            "verifyBtn"
+        );
+
+
+    const message =
+        document.getElementById(
+            "nidMessage"
+        );
+
+
+    if(!front){
+
+        showNIDError(
+            "NID Front upload করুন।"
+        );
+
+        return;
+
+    }
+
+
+    if(!back){
+
+        showNIDError(
+            "NID Back upload করুন।"
+        );
+
+        return;
+
+    }
+
+
+    const formData =
+        new FormData();
+
+
+    formData.append(
+        "nidFront",
+        front
+    );
+
+
+    formData.append(
+        "nidBack",
+        back
+    );
+
+
+    button.disabled = true;
+
+    button.textContent =
+        "Processing...";
+
+
+    message.textContent =
+        "";
+
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/nid/submit",
+                {
+                    method:"POST",
+                    body:formData
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok ||
+            !data.success
+        ){
+
+            throw new Error(
+                data.message ||
+                "NID submit failed."
+            );
+
+        }
+
+
+        setNIDStatus(
+            "pending"
+        );
+
+
+        message.textContent =
+            "✓ NID submitted successfully. Profile photo তৈরি হয়েছে।";
+
+
+        message.className =
+            "nid-message success";
+
+
+        button.textContent =
+            "Submitted ✓";
+
+
+        /*
+         * নতুন profile photo immediately load
+         */
+
+        await loadProfile();
+
+
+        /*
+         * Preview clear
+         */
+
+        document
+            .getElementById(
+                "nidFront"
+            )
+            .value = "";
+
+
+        document
+            .getElementById(
+                "nidBack"
+            )
+            .value = "";
+
+
+    }catch(error){
+
+        console.error(
+            error
+        );
+
+
+        showNIDError(
+            error.message ||
+            "Server connection failed."
+        );
+
+
+        button.disabled = false;
+
+        button.textContent =
+            "Submit for Verification";
+
+    }
+
+}
+
+
+/* =====================================================
+   NID STATUS
+===================================================== */
+
+function setNIDStatus(status){
+
+    const element =
+        document.getElementById(
+            "nidStatus"
+        );
+
+
+    element.className =
+        "nid-status";
+
+
+    if(status === "verified"){
+
+        element.classList.add(
+            "verified"
+        );
+
+        element.textContent =
+            "VERIFIED";
+
+    }
+
+    else if(status === "pending"){
+
+        element.classList.add(
+            "pending"
+        );
+
+        element.textContent =
+            "PENDING";
+
+    }
+
+    else if(status === "rejected"){
+
+        element.classList.add(
+            "rejected"
+        );
+
+        element.textContent =
+            "REJECTED";
+
+    }
+
+    else{
+
+        element.classList.add(
+            "not-verified"
+        );
+
+        element.textContent =
+            "NOT VERIFIED";
+
+    }
+
+}
+
+
+function showNIDError(text){
+
+    const message =
+        document.getElementById(
+            "nidMessage"
+        );
+
+
+    message.textContent =
+        "✕ " + text;
+
+
+    message.className =
+        "nid-message error";
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+async function logout(){
+
+    if(
+        !confirm(
+            "আপনি কি logout করতে চান?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    try{
+
+        await fetch(
+            "/api/logout",
+            {
+                method:"POST"
+            }
+        );
+
+    }catch(error){
+
+        console.log(error);
+
+    }
+
+
+    window.location.href =
+        "index.html";
+
+}
+
+
+/* =====================================================
+   CLOSE EDIT MODAL OUTSIDE
+===================================================== */
+
+document
+    .getElementById(
+        "editModal"
+    )
+    .addEventListener(
+        "click",
+        function(e){
+
+            if(
+                e.target === this
+            ){
+
+                closeEdit();
+
+            }
+
+        }
+    );
+
+
+/* =====================================================
+   INITIAL LOAD
+===================================================== */
+
+showLoader(
+    "Loading Account..."
+);
+
+
+loadProfile();
+
+</script>
+
+</body>
+
+</html>

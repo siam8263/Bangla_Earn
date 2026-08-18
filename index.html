@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BanglaEarn | Login & Register</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif}
+:root{--green:#006a4e;--green2:#008b68;--red:#e31837;--bg:#f3f8f5;--text:#10201b;--muted:#71817b;--border:#d9e8e1}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;
+background:radial-gradient(circle at 10% 15%,rgba(0,106,78,.12),transparent 30%),linear-gradient(135deg,#eef8f3,#fff 55%,#f9eeee);color:var(--text)}
+.bg{position:fixed;border-radius:50%;pointer-events:none}.bg1{width:350px;height:350px;left:-170px;top:-130px;background:rgba(0,106,78,.08)}.bg2{width:280px;height:280px;right:-120px;bottom:-100px;background:rgba(227,24,55,.08)}
+.shell{width:min(940px,94vw);min-height:590px;background:rgba(255,255,255,.94);border:1px solid var(--border);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 25px 75px rgba(0,70,50,.15)}
+.brand{background:linear-gradient(145deg,var(--green),#004c39);color:white;padding:44px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.brand:before{content:"";position:absolute;width:330px;height:330px;border:48px solid rgba(255,255,255,.05);border-radius:50%;right:-150px;top:-110px}
+.brand:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(227,24,55,.2);left:-80px;bottom:-65px}
+.flag{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:8px}.dot{width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.logo{width:76px;height:76px;border-radius:50%;background:white;color:var(--green);display:grid;place-items:center;font-size:30px;font-weight:900;margin:21px 0;box-shadow:0 0 0 7px rgba(255,255,255,.08)}
+.brand h1{font-size:39px;line-height:1.05;margin-bottom:12px}.brand h1 span{color:#d8ffed}.brand p{font-size:13px;line-height:1.8;color:#d7eee6;max-width:350px}
+.points{margin-top:25px;display:grid;gap:10px}.point{display:flex;align-items:center;gap:10px;font-size:12px;color:#e8f7f2}.point i{font-style:normal;width:29px;height:29px;background:rgba(255,255,255,.1);border-radius:8px;display:grid;place-items:center}
+.forms{position:relative;overflow:hidden;background:#fff}.track{width:200%;height:100%;display:flex;transition:transform .65s cubic-bezier(.77,0,.18,1)}.panel{width:50%;flex:none;padding:42px;display:flex;align-items:center;justify-content:center}.form{width:100%;max-width:365px}
+.form h2{font-size:29px;color:var(--green);margin-bottom:6px}.sub{font-size:12px;color:var(--muted);margin-bottom:24px}.field{margin-bottom:15px}.field label{display:block;font-size:10px;font-weight:800;color:#52645e;margin-bottom:7px}.field input{width:100%;height:45px;border:1px solid #d7e4df;border-radius:9px;background:#f8fbfa;padding:0 13px;outline:none;font-size:13px;color:var(--text);transition:.25s}.field input:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(0,106,78,.08);background:#fff}.pass{position:relative}.pass input{padding-right:45px}.eye{position:absolute;right:8px;top:6px;width:33px;height:33px;border:0;border-radius:7px;background:#edf6f2;color:var(--green);cursor:pointer}
+.row{display:flex;justify-content:flex-end;margin-top:-2px;margin-bottom:17px}.link{border:0;background:none;color:var(--green);font-size:11px;font-weight:700;cursor:pointer}.btn{width:100%;height:47px;border:0;border-radius:9px;background:var(--green);color:#fff;font-weight:900;cursor:pointer;transition:.25s;box-shadow:0 8px 18px rgba(0,106,78,.18)}.btn:hover{background:var(--green2);transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:not-allowed}
+.divider{display:flex;align-items:center;gap:9px;color:#99a8a2;font-size:9px;margin:20px 0}.divider:before,.divider:after{content:"";height:1px;background:#e1ebe7;flex:1}
+.switch{text-align:center;color:var(--muted);font-size:11px}.switch button{border:0;background:none;color:var(--red);font-weight:800;cursor:pointer}.switch button:hover{text-decoration:underline}
+.message{min-height:16px;text-align:center;font-size:10px;margin-top:8px}.success{color:var(--green)}.error{color:var(--red)}
+.terms{display:flex;gap:7px;align-items:flex-start;margin:4px 0 12px}.terms input{margin-top:2px;accent-color:var(--green)}.terms label{font-size:9px;color:var(--muted);line-height:1.5}.terms a{color:var(--green);text-decoration:none}
+.footer{text-align:center;color:#899790;font-size:8px;margin-top:17px;line-height:1.6}
+@media(max-width:760px){body{padding:10px;overflow:auto}.shell{grid-template-columns:1fr;min-height:auto;max-height:none}.brand{min-height:285px;padding:28px}.brand h1{font-size:31px}.logo{width:60px;height:60px;font-size:24px;margin:15px 0}.points{display:none}.panel{padding:30px 22px}.forms{min-height:470px}}
+@media(max-width:430px){.brand{padding:23px}.panel{padding:25px 17px}.brand p{font-size:12px}.brand h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="bg bg1"></div><div class="bg bg2"></div>
+
+<div class="shell">
+<section class="brand">
+ <div class="flag"><span class="dot"></span> Made for Bangladesh</div>
+ <div class="logo">B</div>
+ <h1>Welcome to <span>BanglaEarn</span></h1>
+ <p>একটি সহজ ও স্বচ্ছ reward platform। নিরাপদে account তৈরি করুন এবং eligible activities থেকে verified rewards পরিচালনা করুন।</p>
+ <div class="points">
+  <div class="point"><i>🔐</i> Secure account access</div>
+  <div class="point"><i>💰</i> Verified reward tracking</div>
+  <div class="point"><i>🇧🇩</i> Built for Bangladesh</div>
+ </div>
+</section>
+
+<section class="forms">
+<div class="track" id="track">
+
+<!-- LOGIN -->
+<div class="panel">
+ <div class="form">
+  <h2>Login</h2><p class="sub">আপনার BanglaEarn account-এ প্রবেশ করুন</p>
+  <div class="field"><label>USERNAME</label><input id="loginUsername" type="text" placeholder="Enter username" autocomplete="username"></div>
+  <div class="field"><label>PASSWORD</label><div class="pass"><input id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password"><button class="eye" type="button" onclick="toggle('loginPassword')">👁</button></div></div>
+  <div class="row"><button class="link" type="button" onclick="resetPassword()">Forgot password?</button></div>
+  <button class="btn" id="loginBtn" type="button" onclick="login()">LOGIN</button>
+  <div class="message" id="loginMessage"></div>
+  <div class="divider">OR</div>
+  <div class="switch">Don't have an account? <button type="button" onclick="showRegister()">Create New Account</button></div>
+  <div class="footer">Your account and reward data should be verified server-side.</div>
+ </div>
+</div>
+
+<!-- REGISTER -->
+<div class="panel">
+ <div class="form">
+  <h2>Create Account</h2><p class="sub">আপনার BanglaEarn journey শুরু করুন</p>
+  <form id="registerForm">
+   <div class="field"><label>USERNAME</label><input id="regUsername" type="text" placeholder="আপনার নাম" autocomplete="name" maxlength="50" required></div>
+   <div class="field"><label>EMAIL</label><input id="regEmail" type="email" placeholder="আপনার ইমেইল" autocomplete="email" maxlength="100" required></div>
+   <div class="field"><label>PASSWORD</label><div class="pass"><input id="regPassword" type="password" placeholder="কমপক্ষে ৬ অক্ষর" minlength="6" maxlength="100" required><button class="eye" type="button" onclick="toggle('regPassword')">👁</button></div></div>
+   <div class="field"><label>CONFIRM PASSWORD</label><div class="pass"><input id="regConfirm" type="password" placeholder="আবার পাসওয়ার্ড দিন" minlength="6" maxlength="100" required><button class="eye" type="button" onclick="toggle('regConfirm')">👁</button></div></div>
+   <div class="terms"><input id="terms" type="checkbox" required><label for="terms">আমি <a href="#">Terms of Service</a> এবং <a href="#">Privacy Policy</a> মেনে নিচ্ছি।</label></div>
+   <button class="btn" id="createBtn" type="submit">অ্যাকাউন্ট তৈরি করুন</button>
+   <div class="message" id="regMessage"></div>
+  </form>
+  <div class="divider">OR</div>
+  <div class="switch">ইতিমধ্যে account আছে? <button type="button" onclick="showLogin()">লগইন করুন</button></div>
+  <div class="footer">🇧🇩 BanglaEarn • 2026</div>
+ </div>
+</div>
+
+</div>
+</section>
+</div>
+
+<script>
+const track=document.getElementById("track");
+function showRegister(){track.style.transform="translateX(-50%)";}
+function showLogin(){track.style.transform="translateX(0)";}
+function toggle(id){const x=document.getElementById(id);x.type=x.type==="password"?"text":"password";}
+function resetPassword(){alert("Reset Password page will be added next.");}
+
+async function login(){
+ const username=document.getElementById("loginUsername").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ const msg=document.getElementById("loginMessage");
+ const btn=document.getElementById("loginBtn");
+ msg.textContent="";msg.className="message";
+ if(!username){msg.textContent="✕ Username দিন।";msg.className="message error";return;}
+ if(!password){msg.textContent="✕ Password দিন।";msg.className="message error";return;}
+ btn.disabled=true;btn.textContent="LOGIN...";
+ try{
+  const response=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({username,password})});
+  const data=await response.json();
+  if(data.success){
+   msg.textContent="✓ Login successful.";msg.className="message success";
+   setTimeout(()=>{window.location.href=data.redirect||"/index.html";},700);
+  }else{
+   msg.textContent="✕ "+(data.message||"Login failed.");msg.className="message error";
+   btn.disabled=false;btn.textContent="LOGIN";
+  }
+ }catch(error){
+  console.error("Login error:",error);
+  msg.textContent="✕ Server-এর সাথে connection হচ্ছে না.";msg.className="message error";
+  btn.disabled=false;btn.textContent="LOGIN";
+ }
+}
+
+document.getElementById("registerForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const username=document.getElementById("regUsername").value.trim();
+ const email=document.getElementById("regEmail").value.trim().toLowerCase();
+ const password=document.getElementById("regPassword").value;
+ const confirm=document.getElementById("regConfirm").value;
+ const msg=document.getElementById("regMessage");
+ const btn=document.getElementById("createBtn");
+ msg.textContent="";msg.className="message";
+ if(!username){msg.textContent="✕ আপনার নাম দিন।";msg.className="message error";return;}
+ if(!email){msg.textContent="✕ আপনার ইমেইল দিন।";msg.className="message error";return;}
+ if(password.length<6){msg.textContent="✕ Password কমপক্ষে ৬ অক্ষরের হতে হবে।";msg.className="message error";return;}
+ if(password!==confirm){msg.textContent="✕ দুইটি password একই নয়।";msg.className="message error";return;}
+ btn.disabled=true;btn.textContent="অ্যাকাউন্ট তৈরি হচ্ছে...";
+ try{
+  const response=await fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({username,email,password})});
+  const data=await response.json();
+  if(data.success){
+   msg.textContent="✓ Account সফলভাবে তৈরি হয়েছে।";msg.className="message success";
+   setTimeout(()=>showLogin(),1000);
+  }else{
+   msg.textContent="✕ "+(data.message||"Account তৈরি করা যায়নি.");msg.className="message error";
+   btn.disabled=false;btn.textContent="অ্যাকাউন্ট তৈরি করুন";
+  }
+ }catch(error){
+  console.error("Register error:",error);
+  msg.textContent="✕ Server-এর সাথে connection হচ্ছে না.";msg.className="message error";
+  btn.disabled=false;btn.textContent="অ্যাকাউন্ট তৈরি করুন";
+ }
+});
+</script>
+</body>
+</html>
